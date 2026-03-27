@@ -14,8 +14,9 @@ password = os.getenv("PASSWORD")
 
 def send_email(final_msg):
     msg = EmailMessage()
-    msg.set_content(final_msg)  # handles Unicode properly
+    msg.set_content(final_msg['message'])  # handles Unicode properly
 
+    msg['Subject'] = final_msg['subject']
     msg["From"] = my_email
     msg["To"] = my_email
 

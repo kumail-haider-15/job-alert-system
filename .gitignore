@@ -14,3 +14,4 @@ __pycache__/
 #   Some temporary files for debugging purposes
 debug_Indeed.html
 test.py
+database_state.txt
