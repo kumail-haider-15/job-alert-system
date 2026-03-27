@@ -1,7 +1,16 @@
+#   Python
 __pycache__/
 *.pyc
+
+#   env file
 .env
+
+#   IDE
 .idea/
+
+#   Database
 *.db
+
+#   Some temporary files for debugging purposes
 debug_Indeed.html
 test.py
