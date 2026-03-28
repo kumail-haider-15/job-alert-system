@@ -33,41 +33,80 @@ def filter_and_save_jobs(jobs_data):
     session = Session()
     first_job = session.query(Job).first()
     last_job = session.query(Job).order_by(Job.id.desc()).first()
-    job_to_check = None
     count_jobs = 0
     details = ''
 
-    with open("database_state.txt", 'r') as file:
+    if first_job is None:
+
+        for job in jobs_data:
+            count_jobs += 1
+            details += f"Title: {job['title']}\nCompany: {job['company']}\nLocation: {job['location']}\nLink: {job['link']}\nSource: {job['source']}\n\n"
+            new_job = Job(
+                title=job["title"],
+                company=job["company"],
+                location=job["location"],
+                link=job["link"],
+                source=job["source"]
+            )
+            session.add(new_job)
+            session.commit()
+
+        session.close()
+        print("Jobs added successfully!")
+
+    with open("database_state.txt", "r") as file:
         state = file.read()
-    if state == '0':
-        job_to_check = first_job
 
-    elif state == '1':
-        job_to_check = last_job
-        with open("database_state.txt", 'w') as file:
-            file.write("1")
+    if first_job is not None and state == 0:
 
-    for job in jobs_data:
+        for job in jobs_data:
 
-        if first_job is not None:
-            if get_url_jk(job_to_check.link) == get_url_jk(job['link']):
-                print("No new jobs found!")
-                return 1
+            if first_job is not None:
+                if get_url_jk(first_job.link) == get_url_jk(job['link']):
+                    print("No new jobs found!")
+                    return 1
 
-        count_jobs += 1
-        details += f"Title: {job['title']}\nCompany: {job['company']}\nLocation: {job['location']}\nLink: {job['link']}\nSource: {job['source']}\n\n"
-        new_job = Job(
-            title=job["title"],
-            company=job["company"],
-            location=job["location"],
-            link=job["link"],
-            source=job["source"]
-        )
-        session.add(new_job)
-        session.commit()
+            with open("database_state.txt", "w") as file:
+                file.write("1")
 
-    session.close()
-    print("Jobs added successfully!")
+            count_jobs += 1
+            details += f"Title: {job['title']}\nCompany: {job['company']}\nLocation: {job['location']}\nLink: {job['link']}\nSource: {job['source']}\n\n"
+            new_job = Job(
+                title=job["title"],
+                company=job["company"],
+                location=job["location"],
+                link=job["link"],
+                source=job["source"]
+            )
+            session.add(new_job)
+            session.commit()
+
+        session.close()
+        print("Jobs added successfully!")
+
+    if first_job is not None and state == 1:
+
+        for job in jobs_data:
+
+            if first_job is not None:
+                if get_url_jk(first_job.link) == get_url_jk(job['link']):
+                    print("No new jobs found!")
+                    return 1
+
+            count_jobs += 1
+            details += f"Title: {job['title']}\nCompany: {job['company']}\nLocation: {job['location']}\nLink: {job['link']}\nSource: {job['source']}\n\n"
+            new_job = Job(
+                title=job["title"],
+                company=job["company"],
+                location=job["location"],
+                link=job["link"],
+                source=job["source"]
+            )
+            session.add(new_job)
+            session.commit()
+
+        session.close()
+        print("Jobs added successfully!")
 
     final_msg = {
         "subject": f"{count_jobs} jobs found!",
