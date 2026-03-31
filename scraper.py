@@ -48,15 +48,8 @@ class Scraper:
         driver.get(url)
         sleep(randint(4, 7))
 
-        while True:
-            try:
-                input_field_job_title = driver.find_element(By.XPATH,
-                                                            "/html/body/div[2]/div[1]/div/div/span/div[4]/div[1]/div/div/div/div/div/form/div/div[1]/div/div[1]/div/div/span/input")
-                break
-            except NoSuchElementException:
-                check_box = driver.find_element(By.CSS_SELECTOR, "label.cb-lb input")
-                check_box.click()
-                sleep(60)
+        input_field_job_title = driver.find_element(By.XPATH,
+                                                    "/html/body/div[2]/div[1]/div/div/span/div[4]/div[1]/div/div/div/div/div/form/div/div[1]/div/div[1]/div/div/span/input")
 
         input_field_job_title.send_keys(self.JOB)
         sleep(randint(2, 5))
