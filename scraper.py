@@ -54,7 +54,7 @@ class Scraper:
                                                             "/html/body/div[2]/div[1]/div/div/span/div[4]/div[1]/div/div/div/div/div/form/div/div[1]/div/div[1]/div/div/span/input")
                 break
             except NoSuchElementException:
-                check_box = driver.find_element(By.XPATH, '//*[@id="AOzYg6"]/div/label/input')
+                check_box = driver.find_element(By.CSS_SELECTOR, "label.cb-lb input")
                 check_box.click()
                 sleep(60)
 
