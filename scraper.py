@@ -5,6 +5,15 @@ from selenium.webdriver.common.keys import Keys
 from time import sleep
 from random import randint
 from bs4 import BeautifulSoup
+from urllib.parse import urlparse, parse_qs
+
+
+def get_url_jk(url):
+    parsed = urlparse(url)
+    params = parse_qs(parsed.query)
+
+    jk = params.get("jk", [""])[0]
+    return jk
 
 
 #   Scraper Class
@@ -39,8 +48,16 @@ class Scraper:
         driver.get(url)
         sleep(randint(4, 7))
 
-        input_field_job_title = driver.find_element(By.XPATH,
-                                                    "/html/body/div[2]/div[1]/div/div/span/div[4]/div[1]/div/div/div/div/div/form/div/div[1]/div/div[1]/div/div/span/input")
+        while True:
+            try:
+                input_field_job_title = driver.find_element(By.XPATH,
+                                                            "/html/body/div[2]/div[1]/div/div/span/div[4]/div[1]/div/div/div/div/div/form/div/div[1]/div/div[1]/div/div/span/input")
+                break
+            except NoSuchElementException:
+                check_box = driver.find_element(By.XPATH, '//*[@id="AOzYg6"]/div/label/input')
+                check_box.click()
+                sleep(60)
+
         input_field_job_title.send_keys(self.JOB)
         sleep(randint(2, 5))
 
@@ -104,6 +121,7 @@ class Scraper:
                              "company": company,
                              "location": location,
                              "link": link,
+                             'jk': get_url_jk(link),
                              "source": "Indeed"})
 
             return data
