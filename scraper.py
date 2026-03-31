@@ -1,7 +1,6 @@
 from selenium import webdriver
-from selenium.common import NoSuchElementException, ElementClickInterceptedException
+from selenium.common import NoSuchElementException
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from time import sleep
 from random import randint
 from bs4 import BeautifulSoup
@@ -9,6 +8,7 @@ from urllib.parse import urlparse, parse_qs
 
 
 def get_url_jk(url):
+    """ function to get job key (jk) from job's link """
     parsed = urlparse(url)
     params = parse_qs(parsed.query)
 
@@ -78,10 +78,6 @@ class Scraper:
             except NoSuchElementException:
                 sleep(60)
 
-        # ******    For Debugging Purposes  ******
-        # with open("debug_Indeed.html", "r", encoding="utf-8") as f:
-        #     html = f.read()
-
         date_sorted_anchor_tag = driver.find_element(By.CLASS_NAME, "css-1cdvafk")
         date_sorted_anchor_tag.click()
 
@@ -89,11 +85,6 @@ class Scraper:
         html = driver.page_source
 
         soup = BeautifulSoup(html, "html.parser")
-
-        #   Write html in a file
-        with open("debug_Indeed.html", "w", encoding="utf-8") as f:
-            html = soup.prettify()
-            f.write(html)
 
         #   Handle exception if there's no job postings
         try:
@@ -129,79 +120,3 @@ class Scraper:
 
         except Exception as e:
             return f"An error occurred: {e}"
-
-    def scrape_glassdoor(self):
-        #   Login Details
-        email = "kumail.work.15@gmail.com"
-        password = "eRd1+0ZlQ%#DT%"
-        #   Glassdoor URL
-        url = "https://www.glassdoor.com/"
-        driver = webdriver.Chrome(options=self.chrome_options)
-
-        driver.get(url)
-        sleep(randint(30, 40))
-
-        continue_w_g_button = driver.find_element(By.XPATH,
-                                                  "/html/body/div[1]/section[1]/div[2]/div[2]/section/div[2]/section/div[1]/div[3]/div[1]/div/button")
-        continue_w_g_button.click()
-        sleep(randint(24, 30))
-
-        #   Get all windows
-        window = driver.window_handles
-
-        #   Switch to new window
-        driver.switch_to.window(window[1])
-
-        email_input = driver.find_element(By.XPATH,
-                                          "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div[1]/span/section/div/div/div[1]/div[1]/div[1]/div/div[1]/input")
-        email_input.send_keys(email + Keys.ENTER)
-
-        sleep(randint(8, 12))
-
-        password_input = driver.find_element(By.XPATH,
-                                             "/html/body/div[2]/div[1]/div[1]/div[2]/c-wiz/main/div[2]/div/div/div[1]/span/section[2]/div/div/div[1]/div[1]/div/div/div/div/div[1]/div/div[1]/input")
-        password_input.send_keys(password + Keys.ENTER)
-        sleep(randint(30, 40))
-
-        driver.switch_to.window(window[0])
-
-        jobs_a_tag = driver.find_element(By.XPATH, "/html/body/div[1]/div[3]/div/div[1]/div/ul/li[2]/a")
-        jobs_a_tag.click()
-        sleep(randint(10, 15))
-
-        job_input_field = driver.find_element(By.XPATH, "/html/body/div[5]/div[1]/div/div[2]/div[1]/div[2]/input")
-        job_input_field.send_keys(self.JOB)
-        sleep(randint(5, 10))
-
-        location_input_field = driver.find_element(By.XPATH, "/html/body/div[5]/div[1]/div/div[2]/div[2]/div[2]/input")
-        location_input_field.send_keys(self.LOCATION + Keys.ENTER)
-        sleep(randint(14, 20))
-
-        try:
-            cross_button = driver.find_element(By.CLASS_NAME, "icon-button_IconButton__8Hv90")
-            cross_button.click()
-            sleep(randint(5, 10))
-
-        except NoSuchElementException:
-            date_posted_button = driver.find_element(By.XPATH, "/html/body/div[5]/div[3]/div[1]/div[2]/div/button[1]")
-            date_posted_button.click()
-
-        finally:
-            sleep(randint(5, 10))
-
-            last_day_button = driver.find_element(By.XPATH,
-                                                  "/html/body/div[5]/div[3]/div[1]/div[2]/div[2]/div/div[2]/ul/li[2]/button")
-            last_day_button.click()
-
-            html = driver.page_source
-
-            # ******    For Debugging Purposes  ******
-            # with open("debug_glassdoor.html", "r", encoding="utf-8") as f:
-            #     html = f.read()
-
-            soup = BeautifulSoup(html, "html.parser")
-
-            #   Write html in a file
-            with open("debug_glassdoor.html", "w", encoding="utf-8") as f:
-                html = soup.prettify()
-                f.write(html)

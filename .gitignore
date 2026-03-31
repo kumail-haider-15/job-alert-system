@@ -10,8 +10,3 @@ __pycache__/
 
 #   Database
 *.db
-
-#   Some temporary files for debugging purposes
-debug_Indeed.html
-test.py
-database_state.txt
