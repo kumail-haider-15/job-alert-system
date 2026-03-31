@@ -1,6 +1,7 @@
 # Job Alert System
 
-A Python-based job alert system that scrapes job listings from Indeed, stores them in a database, and sends email notifications when new jobs are found.
+A Python-based job alert system that scrapes job listings from Indeed, stores them in a database, and sends email
+notifications when new jobs are found.
 
 ## 🚀 Features
 
@@ -22,7 +23,6 @@ A Python-based job alert system that scrapes job listings from Indeed, stores th
 
 ## 📂 Project Structure
 
-
 project/
 │
 ├── main.py # Entry point of the application
@@ -31,7 +31,6 @@ project/
 ├── email_alert.py # Handles email notifications
 ├── requirements.txt
 └── README.md
-
 
 ## 📦 How It Works
 
@@ -44,6 +43,7 @@ project/
 ## 📧 Email Content
 
 Each email alert includes:
+
 - Job Title
 - Company Name
 - Location
