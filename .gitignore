@@ -1,12 +1,21 @@
-#   Python
+# Python
 __pycache__/
 *.pyc
 
-#   env file
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
 .env
 
-#   IDE
+# IDE
 .idea/
+.vscode/
 
-#   Database
+# Database
 *.db
+
+# OS junk
+.DS_Store
+Thumbs.db
